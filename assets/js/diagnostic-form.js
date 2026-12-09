@@ -15,7 +15,8 @@
   let lastAttempt;
 
   function contactDetails(value) {
-    if (/^(?:@|(?:https?:\/\/)?(?:t\.me|telegram\.me)\/)[a-z0-9_]{4,}\/?$/i.test(value)) {
+    if (/^(?:@|(?:https?:\/\/)?(?:t\.me|telegram\.me)\/)[a-z0-9_]{4,}\/?$/i.test(value)
+        || /^[a-z][a-z0-9_]{3,31}$/i.test(value)) {
       return { phone: '', method: 'telegram', comment: 'Telegram: ' + value };
     }
     if (/^(?:https?:\/\/)?(?:(?:www|m)\.)?vk\.(?:com|ru)\/[a-z0-9_.-]+\/?(?:[?#][^\s]*)?$/i.test(value)) {
@@ -25,7 +26,7 @@
     if (/^\+?[\d()\s.-]+$/.test(value) && digits.length >= 7 && digits.length <= 15) {
       return { phone: value, method: 'call', comment: '' };
     }
-    return null;
+    return { phone: '', method: 'other', comment: 'Контакт: ' + value };
   }
 
   function renderStatus(state, message) {
@@ -34,22 +35,30 @@
   }
 
   async function saveLead(payload) {
+    const { original_payload: original, ...application } = payload;
+    const body = new URLSearchParams({
+      ...application,
+      consent_given: application.consent_given ? '1' : '0'
+    });
+    for (const [key, value] of Object.entries(original)) {
+      body.set(`original_payload[${key}]`, value);
+    }
+
     for (let attempt = 0; attempt < 2; attempt++) {
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 8000);
+      const timeout = setTimeout(() => controller.abort(), 20000);
       try {
         const response = await fetch(crmEndpoint, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
+          body,
           signal: controller.signal
         });
         const result = await response.json().catch(() => null);
         if (response.ok && result?.ok === true) return;
         if (response.status >= 400 && response.status < 500) {
-          throw Object.assign(new Error('CRM rejected the application'), { permanent: true });
+          throw Object.assign(new Error(`CRM returned HTTP ${response.status}`), { permanent: true });
         }
-        throw new Error('CRM did not confirm the application');
+        throw new Error(`CRM did not confirm the application (HTTP ${response.status})`);
       } catch (error) {
         if (error.permanent || attempt === 1) throw error;
       } finally {
@@ -86,13 +95,13 @@
 
     const name = nameField.value.trim();
     const contact = contactField.value.trim();
-    const details = contactDetails(contact);
     nameField.setCustomValidity(name ? '' : 'Укажите ваше имя.');
-    contactField.setCustomValidity(details ? '' : 'Укажите ник в Telegram, ссылку на профиль VK или номер телефона.');
+    contactField.setCustomValidity(contact ? '' : 'Оставьте контакт, по которому мы сможем с вами связаться.');
     if (!form.reportValidity()) return;
 
     const website = form.elements.namedItem('website').value;
     if (website) return;
+    const details = contactDetails(contact);
     const signature = JSON.stringify([name, contact]);
     if (lastAttempt?.signature !== signature) {
       lastAttempt = {
@@ -136,7 +145,7 @@
       referrer: document.referrer || '',
       consent_given: consent.checked,
       consent_version: '2026-09-04',
-      client_version: 'diagnostic-20261209-1',
+      client_version: 'diagnostic-20261209-2',
       original_payload: { ...values, ...utm }
     };
 
@@ -153,7 +162,8 @@
       Promise.resolve().then(() => saveBackup({ ...values, ...utm })).catch(error => {
         console.warn('Резервная отправка заявки не удалась.', error);
       });
-    } catch {
+    } catch (error) {
+      console.warn('CRM не подтвердила отправку заявки.', error);
       renderStatus('error', 'Не удалось подтвердить отправку. Попробуйте ещё раз.');
     } finally {
       sending = false;
