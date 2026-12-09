@@ -3,11 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
   <title>Бесплатная диагностика английского — Фабрика Английского</title>
   <meta name="description" content="Бесплатная онлайн-встреча с преподавателем Фабрики Английского. Обсудим вашу цель, поговорим на английском и подскажем, с чего начать.">
+  <link rel="canonical" href="https://group.englishfactory.ru/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://group.englishfactory.ru/">
+  <meta property="og:title" content="Бесплатная диагностика английского">
+  <meta property="og:description" content="Онлайн-встреча с преподавателем Фабрики Английского. Обсудим вашу цель и подскажем, с чего начать.">
+  <meta property="og:image" content="https://group.englishfactory.ru/assets/images/logo.png">
   <link rel="icon" href="assets/images/logo.png" type="image/png">
-  <link rel="stylesheet" href="assets/css/diagnostic.css?v=20261209-3">
+  <link rel="stylesheet" href="assets/css/diagnostic.css?v=20261209-4">
+  <script defer src="assets/js/diagnostic-form.js?v=20261209-1"></script>
 </head>
 <body>
   <div class="winter-background" aria-hidden="true">
@@ -36,16 +42,17 @@
 
     <section class="card" aria-labelledby="booking-title">
       <h2 id="booking-title">Запись на диагностику</h2>
-      <form aria-describedby="preview-status">
+      <form id="diagnostic-form" action="https://englishfactory.ru/api/lead.php" method="post">
         <fieldset disabled>
           <legend class="visually-hidden">Контактные данные</legend>
+          <div hidden><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="field">
             <label for="name">Ваше имя</label>
             <input id="name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" maxlength="100" required>
           </div>
           <div class="field">
             <label for="contact">Как с вами связаться?</label>
-            <input id="contact" name="contact" type="text" placeholder="@username, ссылка или телефон" maxlength="250" aria-describedby="contact-hint" required>
+            <input id="contact" name="contact" type="text" placeholder="@username, ссылка или телефон" maxlength="250" autocapitalize="none" spellcheck="false" aria-describedby="contact-hint" required>
             <p class="hint" id="contact-hint">Укажите ваш ник в Telegram, ссылку на профиль VK или номер телефона.</p>
           </div>
           <div class="consent">
@@ -54,9 +61,10 @@
               Я даю <a href="https://school.englishfactory.ru/consent/">согласие на обработку персональных данных</a> и принимаю <a href="https://school.englishfactory.ru/policy/">политику конфиденциальности</a>.
             </div>
           </div>
-          <button type="button">Записаться</button>
+          <button type="submit">Записаться</button>
         </fieldset>
-        <p class="preview-status" id="preview-status">Предпросмотр. Запись пока закрыта.</p>
+        <p class="form-status" id="form-status" role="status"></p>
+        <noscript><p class="form-status">Включите JavaScript или <a href="https://school.englishfactory.ru/#contact">оставьте заявку на основном сайте</a>.</p></noscript>
       </form>
     </section>
   </main>

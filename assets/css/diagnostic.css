@@ -230,7 +230,10 @@ button {
 
 button:disabled, input:disabled { cursor: not-allowed; }
 button:disabled { background: #984b47; }
-.preview-status { margin: 11px 0 0; text-align: center; color: var(--muted); font-size: 15px; }
+.form-status { margin: 11px 0 0; text-align: center; color: var(--muted); font-size: 16px; }
+.form-status:empty { margin: 0; }
+.form-status[data-state="error"] { color: var(--red); }
+.form-status[data-state="success"] { color: var(--ink); font-weight: 600; }
 
 .site-footer {
   gap: 12px 24px;
