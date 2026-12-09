@@ -7,12 +7,17 @@
   <title>Бесплатная диагностика английского — Фабрика Английского</title>
   <meta name="description" content="Бесплатная онлайн-встреча с преподавателем Фабрики Английского. Обсудим вашу цель, поговорим на английском и подскажем, с чего начать.">
   <link rel="icon" href="assets/images/logo.png" type="image/png">
-  <link rel="stylesheet" href="assets/css/diagnostic.css?v=20261209-2">
+  <link rel="stylesheet" href="assets/css/diagnostic.css?v=20261209-3">
 </head>
 <body>
+  <div class="winter-background" aria-hidden="true">
+    <span class="snowflake snowflake-west">❄︎</span>
+    <span class="snowflake snowflake-east">❄︎</span>
+    <span class="snowflake snowflake-south">❄︎</span>
+  </div>
   <header class="site-header frame">
     <a class="brand" href="https://school.englishfactory.ru/">
-      <img src="assets/images/logo.png" width="57" height="57" alt="Фабрика Английского">
+      <img src="assets/images/logo.png" width="74" height="74" alt="Фабрика Английского">
       <span>Онлайн-школа<br>английского языка</span>
     </a>
     <a class="site-link" href="https://school.englishfactory.ru/">На сайт школы</a>
@@ -41,7 +46,7 @@
           <div class="field">
             <label for="contact">Как с вами связаться?</label>
             <input id="contact" name="contact" type="text" placeholder="@username, ссылка или телефон" maxlength="250" aria-describedby="contact-hint" required>
-            <p class="hint" id="contact-hint">Подойдёт Telegram, VK или телефон.</p>
+            <p class="hint" id="contact-hint">Укажите ваш ник в Telegram, ссылку на профиль VK или номер телефона.</p>
           </div>
           <div class="consent">
             <input id="consent" name="privacy_consent" aria-labelledby="consent-text" type="checkbox" required>
@@ -57,7 +62,15 @@
   </main>
 
   <footer class="site-footer frame">
-    <span>© Фабрика Английского</span>
+    <div class="footer-company">
+      <strong>© Фабрика Английского</strong>
+      <span>ООО «Инглиш Фэктори»</span>
+      <span>ИНН 7806276198 · ОГРН 1177847255739</span>
+    </div>
+    <nav class="footer-documents" aria-label="Документы">
+      <a href="https://school.englishfactory.ru/consent/">Согласие на обработку персональных данных</a>
+      <a href="https://school.englishfactory.ru/policy/">Политика конфиденциальности</a>
+    </nav>
   </footer>
 </body>
 </html>
