@@ -7,7 +7,7 @@
   <title>Бесплатная диагностика английского — Фабрика Английского</title>
   <meta name="description" content="Бесплатная онлайн-встреча с преподавателем Фабрики Английского. Обсудим вашу цель, поговорим на английском и подскажем, с чего начать.">
   <link rel="icon" href="assets/images/logo.png" type="image/png">
-  <link rel="stylesheet" href="assets/css/diagnostic.css?v=20261209">
+  <link rel="stylesheet" href="assets/css/diagnostic.css?v=20261209-2">
 </head>
 <body>
   <header class="site-header frame">
@@ -15,7 +15,7 @@
       <img src="assets/images/logo.png" width="57" height="57" alt="Фабрика Английского">
       <span>Онлайн-школа<br>английского языка</span>
     </a>
-    <a class="site-link" href="https://school.englishfactory.ru/">На сайт школы <span aria-hidden="true">↗</span></a>
+    <a class="site-link" href="https://school.englishfactory.ru/">На сайт школы</a>
   </header>
 
   <main class="frame diagnostic">
@@ -44,10 +44,9 @@
             <p class="hint" id="contact-hint">Подойдёт Telegram, VK или телефон.</p>
           </div>
           <div class="consent">
-            <input id="consent" name="privacy_consent" type="checkbox" required>
-            <div>
-              <label for="consent">Я даю согласие на обработку персональных данных и принимаю политику конфиденциальности.</label>
-              <div class="consent-links"><a href="https://school.englishfactory.ru/consent/">Согласие</a><a href="https://school.englishfactory.ru/policy/">Политика конфиденциальности</a></div>
+            <input id="consent" name="privacy_consent" aria-labelledby="consent-text" type="checkbox" required>
+            <div id="consent-text">
+              Я даю <a href="https://school.englishfactory.ru/consent/">согласие на обработку персональных данных</a> и принимаю <a href="https://school.englishfactory.ru/policy/">политику конфиденциальности</a>.
             </div>
           </div>
           <button type="button">Записаться</button>

@@ -52,15 +52,14 @@ body {
 .site-link {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  white-space: nowrap;
   color: var(--ink);
   font-size: 14px;
   font-weight: 600;
   text-underline-offset: 4px;
 }
 
-.site-link span { color: var(--red); }
-.site-link:hover, .consent-links a:hover { color: var(--red); }
+.site-link:hover, .consent a:hover { color: var(--red); }
 
 .diagnostic {
   flex: 1;
@@ -160,8 +159,7 @@ fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
 }
 
 .consent input { width: 15px; height: 15px; margin: 2px 0 0; accent-color: var(--red); }
-.consent-links { display: flex; flex-wrap: wrap; column-gap: 12px; }
-.consent-links a { color: #265577; text-underline-offset: 2px; }
+.consent a { color: #265577; text-underline-offset: 2px; }
 
 button {
   width: 100%;
@@ -200,7 +198,7 @@ button:disabled { background: #984b47; }
   .site-header { min-height: 74px; }
   .brand { gap: 8px; font-size: 14px; }
   .brand img { width: 43px; height: 43px; }
-  .site-link { gap: 4px; font-size: 12px; }
+  .site-link { font-size: 12px; }
   .diagnostic {
     grid-template-columns: minmax(0, 1fr);
     gap: 27px;
