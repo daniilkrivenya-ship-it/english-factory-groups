@@ -36,6 +36,8 @@
   --line: #cdd1d6;
   --panel-line: #b6cadd;
   --paper: #fff;
+  --wash-blue: #eaf3fb;
+  --wash-rose: #fcf0f0;
   --frame: 1080px;
   --panel-radius: 14px;
   --panel-gap: 17px;
@@ -47,7 +49,9 @@
 * { box-sizing: border-box; }
 body {
   position: relative; min-height: 100vh; min-height: 100svh;
-  margin: 0; display: flex; flex-direction: column; background: var(--paper);
+  margin: 0; display: flex; flex-direction: column;
+  background: radial-gradient(ellipse 66% 80% at 0% 14%, var(--wash-blue), transparent 100%),
+              radial-gradient(ellipse 65% 82% at 100% 88%, var(--wash-rose), transparent 100%), var(--paper);
 }
 .frame { position: relative; width: min(var(--frame), calc(100% - 72px)); margin-inline: auto; z-index: 1; }
 .site-header, .site-footer { display: flex; align-items: center; justify-content: space-between; }
@@ -78,23 +82,6 @@ h1 { font-size: clamp(42px, 4.55vw, 64px); line-height: .98; letter-spacing: -.0
 h1 span { color: var(--blue-text); }
 .intro-lead { max-width: 475px; margin: 20px 0 0; font-size: clamp(20px, 1.65vw, 24px); line-height: 1.36; color: var(--ink); }
 .card h2 { font-size: clamp(28px, 2.4vw, 34px); line-height: 1.05; }
-
-/* Cohesive seasonal edge art — a single blue upper corner, smoothly ending
-   bottom waves, and subtle snowflakes positioned relative to the layout. */
-.page-decoration { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
-.page-corner, .page-footer-wave, .snowflake {
-  position: absolute; display: block; background-repeat: no-repeat; background-size: 100% 100%;
-}
-.page-corner { top: 0; left: 0; width: clamp(95px, calc((100% - var(--frame))/2 + 38px), 280px); height: clamp(16px, 2.1vw, 39px); background-image: url("../images/promo/corner-blue.png"); }
-.page-footer-wave { left: 0; bottom: 0; width: 100%; height: clamp(36px, 4vw, 60px); background-image: url("../images/promo/footer-waves.png"); }
-.snowflake { width: 37px; aspect-ratio: 1; opacity: .14; background-image: url("../images/promo/snowflake.png"); }
-.snowflake--one { left: max(10px, calc((100% - var(--frame))/2 - 76px)); top: 15%; width: 38px; }
-.snowflake--two { right: max(12px, calc((100% - var(--frame))/2 - 66px)); top: 30%; width: 31px; }
-.snowflake--three { left: max(8px, calc((100% - var(--frame))/2 - 64px)); top: 50%; width: 33px; }
-.snowflake--four { right: max(10px, calc((100% - var(--frame))/2 - 78px)); top: 61%; width: 41px; }
-.snowflake--five { left: max(12px, calc((100% - var(--frame))/2 - 95px)); top: 77%; width: 31px; }
-.snowflake--six { right: max(10px, calc((100% - var(--frame))/2 - 66px)); top: 85%; width: 26px; opacity: .1; }
-@media (max-width: 1240px) and (min-width: 861px) { .snowflake { width: 23px; } }
 
 /* Original application form: only visual spacing is updated. */
 form { margin-top: 14px; }
@@ -139,8 +126,6 @@ button:disabled { background: #984b47; }
   .frame { width: calc(100% - 48px); }
   .card { padding: 22px; }
   .site-header { min-height: 96px; }
-  .page-corner { height: 15px; }
-  .snowflake { display: none; }
 }
 @media (max-width: 860px) {
   :root { --panel-gap: 14px; --panel-radius: 13px; }
@@ -153,11 +138,7 @@ button:disabled { background: #984b47; }
   h1 { font-size: clamp(39px, 8.8vw, 59px); line-height: .99; }
   .intro-lead { margin-top: 13px; font-size: 20px; line-height: 1.35; }
   .card h2 { font-size: 30px; }
-  .page-corner { width: min(30vw, 190px); height: 24px; }
-  .page-footer-wave { height: 43px; }
   .site-footer { flex-direction: column; align-items: flex-start; padding-block-end: 57px; }
-  .snowflake--one, .snowflake--three, .snowflake--five { left: max(3px, calc((100% - 560px)/2 - 45px)); }
-  .snowflake--two, .snowflake--four, .snowflake--six { right: max(3px, calc((100% - 560px)/2 - 45px)); }
 }
 @media (max-width: 600px) {
   .site-header { min-height: 78px; gap: 8px; padding-block: 10px 4px; }
@@ -173,14 +154,7 @@ button:disabled { background: #984b47; }
   .hint { font-size: 15px; }
   .consent { font-size: 14px; margin: 15px 0 16px; }
   button { min-height: 49px; font-size: 21px; }
-  .page-corner { width: 31vw; height: 18px; }
-  .page-footer-wave { height: 35px; }
   .site-footer { padding-block-end: 48px; }
-  .snowflake { display: none; }
-  .intro::after {
-    content: ""; pointer-events: none; position: absolute; top: 18px; right: 12px;
-    width: 28px; height: 28px; opacity: .11; background: url("../images/promo/snowflake.png") center / contain no-repeat;
-  }
 }
 @media (max-width: 360px) {
   .frame { width: calc(100% - 24px); }
@@ -188,3 +162,60 @@ button:disabled { background: #984b47; }
   .site-link { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { button { transition: none; } }
+
+/* Permanent template artwork, independent of the campaign panel. */
+.page-decoration {
+  --side: max(36px, (100% - var(--frame)) / 2);
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
+}
+.page-decoration > * { position: absolute; display: block; }
+.ribbon {
+  color: var(--red);
+  width: min(27vw, 460px, calc(var(--side) * 1.65 + 18px));
+  height: min(9vw, 152px, calc(var(--side) * .59));
+}
+.swell {
+  color: var(--blue);
+  width: min(20vw, 360px);
+  height: clamp(20px, 2.8vw, 52px);
+}
+.top-left { top: 0; left: 0; }
+.top-right { top: 0; right: 0; }
+.bottom-left { bottom: 0; left: 0; transform: rotate(180deg); }
+.bottom-right { bottom: 0; right: 0; transform: rotate(180deg); }
+.spark {
+  width: min(var(--size), calc(var(--side) * .46));
+  aspect-ratio: 1;
+  background: var(--blue);
+  opacity: .36;
+  clip-path: polygon(50% 0,55% 39%,81% 19%,61% 45%,100% 50%,61% 55%,81% 81%,55% 61%,50% 100%,45% 61%,19% 81%,39% 55%,0 50%,39% 45%,19% 19%,45% 39%);
+}
+.spark--one, .spark--three, .spark--five { transform: translateX(-50%); }
+.spark--two, .spark--four, .spark--six { transform: translateX(50%); }
+.spark--one { --size: 48px; left: calc(var(--side) * .62); top: 19%; }
+.spark--two { --size: 34px; right: calc(var(--side) * .42); top: 21%; background: var(--red); opacity: .29; }
+.spark--three { --size: 30px; left: calc(var(--side) * .36); top: 48%; background: var(--red); opacity: .29; }
+.spark--four { --size: 54px; right: calc(var(--side) * .65); top: 43%; }
+.spark--five { --size: 40px; left: calc(var(--side) * .59); top: 74%; }
+.spark--six { --size: 29px; right: calc(var(--side) * .38); top: 69%; background: var(--red); opacity: .29; }
+@media (min-width: 861px) and (max-width: 1000px) {
+  .page-decoration { --side: 24px; }
+}
+@media (max-width: 860px) {
+  .page-decoration { --side: max(16px, (100% - 560px) / 2); }
+  .swell { height: 20px; width: 25vw; }
+  .ribbon { width: min(25vw, 145px); height: min(4vw, 24px); }
+}
+@media (max-width: 600px) {
+  .page-decoration { --side: 16px; }
+  .top-left { height: 13px; width: 27vw; }
+  .bottom-right { height: 34px; width: 32vw; }
+  .spark { width: 10px; }
+  .spark--one, .spark--three, .spark--five { left: 8px; }
+  .spark--two, .spark--four, .spark--six { right: 8px; }
+}
+@media (max-width: 360px) {
+  .spark { width: 8px; }
+  .spark--one, .spark--three, .spark--five { left: 6px; }
+  .spark--two, .spark--four, .spark--six { right: 6px; }
+}
