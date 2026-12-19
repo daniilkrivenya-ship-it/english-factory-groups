@@ -120,7 +120,8 @@ h1 span { color: var(--blue-text); }
   color: var(--ink);
 }
 
-/* Permanent edge waves: flat brand colours, independent of the seasonal offer. */
+/* Raster decorations from the approved English Factory campaign.
+   The edge art stays outside content and form controls. */
 .page-decoration {
   position: absolute;
   inset: 0;
@@ -128,132 +129,71 @@ h1 span { color: var(--blue-text); }
   overflow: hidden;
   z-index: 0;
 }
-.page-wave {
+.page-wave,
+.page-star {
   position: absolute;
   display: block;
-  width: min(38vw, 540px);
-  height: clamp(38px, 4vw, 58px);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
-.page-wave::before,
-.page-wave::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+.page-wave--top {
+  right: 0;
+  top: 0;
+  width: min(45vw, 600px);
+  height: clamp(32px, 4vw, 55px);
+  background-image: url("../images/promo/wave-top.png");
 }
-.page-wave--top { right: 0; top: 0; }
-.page-wave--bottom {
+.page-wave--bottom-left {
   left: 0;
   bottom: 0;
-  width: min(30vw, 440px);
-  height: clamp(32px, 3.5vw, 47px);
-  transform: rotate(180deg);
+  width: min(44vw, 660px);
+  height: clamp(36px, 4.7vw, 70px);
+  background-image: url("../images/promo/wave-bottom-left.png");
 }
-.page-wave::before {
-  background: var(--blue);
-  clip-path: polygon(14% 0,100% 0,100% 27%,96% 35%,92% 43%,88% 49%,84% 53%,80% 56%,76% 57%,72% 57%,68% 55%,64% 52%,60% 48%,56% 43%,52% 38%,48% 32%,44% 26%,40% 21%,36% 16%,32% 12%,28% 8%,24% 5%,20% 2%);
+.page-wave--bottom-right {
+  right: 0;
+  bottom: 0;
+  width: min(30vw, 450px);
+  height: clamp(32px, 4.5vw, 64px);
+  background-image: url("../images/promo/wave-bottom-right.png");
 }
-.page-wave::after {
-  background: var(--red);
-  clip-path: polygon(0 0,5% 1%,10% 3%,15% 6%,20% 10%,25% 15%,30% 21%,35% 27%,40% 34%,45% 41%,50% 48%,55% 55%,60% 61%,65% 65%,70% 68%,75% 69%,80% 68%,85% 65%,90% 60%,95% 54%,100% 47%,100% 53%,95% 61%,90% 68%,85% 74%,80% 78%,75% 79%,70% 78%,65% 75%,60% 70%,55% 63%,50% 56%,45% 49%,40% 41%,35% 34%,30% 27%,25% 21%,20% 15%,15% 10%,10% 6%,5% 2%);
+.page-star {
+  background-size: contain;
+  width: clamp(24px, calc((100vw - var(--frame))/2 - 18px), 86px);
+  aspect-ratio: 1;
 }
-
-/* Seasonal campaign. Remove only the new-year-offer aside or update its terms after the promotion. */
+.page-star--left {
+  top: 27%;
+  left: 7px;
+  max-width: 55px;
+  background-image: url("../images/promo/star-blue.png");
+}
+.page-star--right-blue {
+  right: 13px;
+  bottom: 27%;
+  max-width: 57px;
+  background-image: url("../images/promo/star-blue.png");
+}
+.page-star--right-red {
+  top: 35%;
+  right: 6px;
+  background-image: url("../images/promo/star-red.png");
+}
+/* Seasonal design: the graphic is a single accessible, responsive PNG instead
+   of approximating the hand-lettered design with HTML. */
 .new-year-offer {
-  display: grid;
-  grid-template-columns: minmax(76px, 23%) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(12px, 1.5vw, 21px);
-  margin-top: 26px;
-  padding: 18px 19px;
-  border: 1.5px solid var(--blue);
-  border-radius: 17px;
-  background: var(--paper);
+  margin-top: clamp(18px, 2.4vw, 30px);
 }
-.offer-visual {
-  min-width: 0;
-  position: relative;
-  display: grid;
-  align-items: center;
-  justify-items: center;
-  min-height: 94px;
-  padding: 12px 3px;
-  align-self: stretch;
-}
-.offer-discount {
-  display: inline-grid;
-  place-items: center;
+.new-year-offer picture, .new-year-offer img {
+  display: block;
   width: 100%;
-  max-width: 126px;
-  aspect-ratio: 1.5;
-  color: #fff;
-  background: var(--red);
-  border-radius: 16% 26% 14% 24% / 31% 17% 28% 21%;
-  transform: skewY(-5deg);
-  font-size: clamp(36px, 4vw, 56px);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -.035em;
+  height: auto;
 }
-.offer-discount > span { display: block; transform: skewY(5deg); white-space: nowrap; }
+.new-year-offer img { object-fit: contain; }
 
-.offer-star {
-  position: absolute;
-  width: 24px;
-  height: 24px;
-  clip-path: polygon(50% 0%,56% 34%,77% 23%,66% 44%,100% 50%,66% 56%,77% 77%,56% 66%,50% 100%,44% 66%,23% 77%,34% 56%,0% 50%,34% 44%,23% 23%,44% 34%);
-}
-.offer-star--blue { background: var(--blue); top: 0; left: 0; }
-.offer-star--red { background: var(--red); right: 0; bottom: 0; width: 17px; height: 17px; }
-
-.offer-details { min-width: 0; }
-.offer-title {
-  color: var(--red);
-  font-size: clamp(20px, 2.15vw, 27px);
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -.005em;
-  text-transform: uppercase;
-}
-.offer-description {
-  margin: 6px 0 0;
-  font-size: 17px;
-  line-height: 1.2;
-}
-.offer-prices {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px 12px;
-  align-items: baseline;
-  margin: 6px 0 0;
-  line-height: 1.04;
-}
-.offer-prices strong {
-  font-size: clamp(27px, 3vw, 35px);
-  font-weight: 700;
-  color: var(--red);
-  white-space: nowrap;
-}
-.offer-prices del {
-  font-size: 22px;
-  font-weight: 600;
-  color: var(--ink);
-  white-space: nowrap;
-  text-decoration-color: var(--red);
-  text-decoration-thickness: 2px;
-}
-.offer-period { font-size: 15px; color: var(--muted); white-space: nowrap; }
-.offer-date {
-  display: inline-block;
-  max-width: 100%;
-  margin: 8px 0 0;
-  padding: 4px 10px 5px;
-  color: #fff;
-  background: var(--blue-dark);
-  border-radius: 5px;
-  font-size: 15px;
-  line-height: 1.15;
-  font-weight: 600;
-  text-transform: uppercase;
+/* Keep the decorations outside the reading area on compact desktops. */
+@media (max-width: 1240px) {
+  .page-star { display: none; }
 }
 
 /* The existing application form and submission behavior are preserved. */
@@ -330,7 +270,7 @@ button:disabled { background: #984b47; }
 
 .site-footer {
   gap: 12px 24px;
-  padding-block: 15px 44px;
+  padding-block: 15px 76px;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 14px;
@@ -361,40 +301,24 @@ button:disabled { background: #984b47; }
   }
   h1 { font-size: clamp(47px, 10.1vw, 65px); }
   .intro-lead { margin-top: 13px; font-size: 20px; line-height: 1.35; }
-  .page-wave--top { width: min(37vw, 230px); height: 40px; }
-  .page-wave--bottom { width: min(47vw, 260px); height: 37px; }
+  .page-wave--top { width: min(41vw, 260px); height: 32px; }
+  .page-wave--bottom-left { width: min(48vw, 325px); height: 43px; }
+  .page-wave--bottom-right { width: min(30vw, 235px); height: 37px; }
   .new-year-offer { margin-top: 18px; }
   .card { padding: 22px; border-radius: 16px; }
   .card h2 { font-size: 30px; }
   form { margin-top: 20px; }
-  .site-footer { flex-direction: column; align-items: flex-start; }
+  .site-footer { flex-direction: column; align-items: flex-start; padding-block-end: 57px; }
 }
 
 @media (max-width: 600px) {
   .site-header { min-height: 78px; padding-block: 9px 3px; gap: 8px; }
-  .page-wave--top { height: 30px; }
+  .page-wave--top { height: 25px; }
   .site-link { font-size: 15px; }
   .diagnostic { padding-block-start: 16px; gap: 21px; }
   h1 { font-size: clamp(40px, 11vw, 57px); letter-spacing: -.018em; }
   .intro-lead { font-size: 18px; margin-top: 12px; }
-  .new-year-offer {
-    gap: 10px;
-    grid-template-columns: minmax(65px, 24%) minmax(0,1fr);
-    padding: 13px 12px;
-    border-radius: 13px;
-    margin-top: 18px;
-  }
-  .offer-visual { padding: 10px 0; min-height: 85px; }
-  .offer-discount { font-size: clamp(30px, 8.7vw, 43px); }
-  .offer-star { width: 19px; height: 19px; top: 1px; }
-  .offer-star--red { width: 14px; height: 14px; top: auto; bottom: 1px; }
-  .offer-title { font-size: 21px; line-height: 1.03; }
-  .offer-description { font-size: 15px; margin-top: 5px; }
-  .offer-prices { gap: 4px 8px; margin-top: 5px; }
-  .offer-prices strong { font-size: 27px; }
-  .offer-prices del { font-size: 18px; }
-  .offer-period { font-size: 14px; }
-  .offer-date { font-size: 12px; padding: 4px 6px; margin-top: 7px; }
+  .new-year-offer { margin-top: 20px; }
   .card { padding: 19px 18px; }
   .card h2 { font-size: 28px; }
   form { margin-top: 17px; }
@@ -408,10 +332,5 @@ button:disabled { background: #984b47; }
 @media (max-width: 360px) {
   .frame { width: calc(100% - 28px); }
   .card { padding-inline: 15px; }
-  .new-year-offer { padding-inline: 10px; gap: 8px; }
-  .offer-title { font-size: 19px; }
-  .offer-discount { font-size: 28px; }
-  .offer-prices strong { font-size: 24px; }
-  .offer-prices del { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) { button { transition: none; } }
