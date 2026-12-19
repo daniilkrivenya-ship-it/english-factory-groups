@@ -34,235 +34,90 @@
   --blue-text: #477da9;
   --blue-dark: #356a96;
   --line: #cdd1d6;
+  --panel-line: #b6cadd;
   --paper: #fff;
   --frame: 1160px;
+  --panel-radius: 14px;
+  --panel-gap: 18px;
   font-family: Akrobat, system-ui, sans-serif;
   color: var(--ink);
   background: #fff;
 }
 
 * { box-sizing: border-box; }
-
 body {
-  position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  background: var(--paper);
+  position: relative; min-height: 100vh; min-height: 100svh;
+  margin: 0; display: flex; flex-direction: column; background: var(--paper);
 }
-
-.frame {
-  position: relative;
-  width: min(var(--frame), calc(100% - 72px));
-  margin-inline: auto;
-  z-index: 1;
-}
-
-.site-header,
-.site-footer { display: flex; align-items: center; justify-content: space-between; }
-
-.site-header {
-  min-height: 112px;
-  gap: 12px;
-  padding-block: 12px 4px;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  color: inherit;
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1.05;
-}
+.frame { position: relative; width: min(var(--frame), calc(100% - 72px)); margin-inline: auto; z-index: 1; }
+.site-header, .site-footer { display: flex; align-items: center; justify-content: space-between; }
+.site-header { min-height: 102px; gap: 12px; padding-block: 12px 8px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; font-size: 19px; font-weight: 700; line-height: 1.05; }
 .brand img { display: block; object-fit: contain; }
-
-.site-link {
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  color: var(--blue-dark);
-  font-size: 19px;
-  font-weight: 600;
-  text-underline-offset: 4px;
-}
-
+.site-link { display: inline-flex; align-items: center; white-space: nowrap; color: var(--blue-dark); font-size: 19px; font-weight: 600; text-underline-offset: 4px; }
 .site-link:hover, .consent a:hover, .footer-documents a:hover { color: var(--red); }
 
+/* One full-width campaign panel and two equally sized cards.
+   Removing the campaign aside after the promotion leaves the two-card layout intact. */
 .diagnostic {
-  flex: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1.28fr) minmax(350px, 1fr);
-  align-items: center;
-  column-gap: clamp(32px, 5vw, 72px);
-  padding-block: clamp(36px, 5vh, 68px);
+  flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch; align-content: start; gap: var(--panel-gap);
+  padding-block: 12px 22px;
 }
-
-.intro { position: relative; min-width: 0; }
-
-h1, h2 { margin: 0; font-weight: 700; }
-h1 {
-  font-size: clamp(54px, 5.4vw, 78px);
-  line-height: .96;
-  letter-spacing: -.025em;
-  text-transform: uppercase;
+.new-year-offer, .card {
+  min-width: 0; border: 1px solid var(--panel-line);
+  border-radius: var(--panel-radius); background: var(--paper);
 }
-h1 span { color: var(--blue-text); }
-.intro-lead {
-  max-width: 520px;
-  margin: 21px 0 0;
-  font-size: clamp(20px, 1.65vw, 24px);
-  line-height: 1.4;
-  color: var(--ink);
-}
-
-/* Raster decorations from the approved English Factory campaign.
-   The edge art stays outside content and form controls. */
-.page-decoration {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 0;
-}
-.page-wave,
-.page-star {
-  position: absolute;
-  display: block;
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-}
-.page-wave--top {
-  right: 0;
-  top: 0;
-  width: min(45vw, 600px);
-  height: clamp(32px, 4vw, 55px);
-  background-image: url("../images/promo/wave-top.png");
-  clip-path: polygon(0 100%, 9% 64%, 16% 36%, 24% 0, 100% 0, 100% 100%);
-}
-.page-wave--bottom-left {
-  left: 0;
-  bottom: 0;
-  width: min(47vw, 690px);
-  height: clamp(36px, 4.7vw, 70px);
-  background-image: url("../images/promo/wave-bottom-left.png");
-  background-color: var(--blue);
-  z-index: 1;
-  clip-path: polygon(0 36%, 4% 26%, 8% 17%, 12% 11%, 16% 7%, 20% 5%, 24% 6%, 28% 9%, 32% 13%, 36% 19%, 40% 25%, 44% 32%, 48% 40%, 52% 48%, 56% 56%, 60% 64%, 64% 71%, 68% 78%, 72% 84%, 76% 89%, 80% 93%, 84% 96%, 88% 98%, 92% 99%, 100% 100%, 0 100%);
-}
-.page-wave--bottom-right {
-  right: 0;
-  bottom: 0;
-  width: min(69vw, 1100px);
-  height: clamp(32px, 4.5vw, 64px);
-  background-image: url("../images/promo/wave-bottom-sweep.png");
-}
-.page-star {
-  background-size: contain;
-  width: clamp(24px, calc((100vw - var(--frame))/2 - 18px), 86px);
-  aspect-ratio: 1;
-}
-.page-star--left {
-  top: 27%;
-  left: 7px;
-  max-width: 55px;
-  background-image: url("../images/promo/star-blue.png");
-}
-.page-star--right-blue {
-  right: 13px;
-  bottom: 27%;
-  max-width: 57px;
-  background-image: url("../images/promo/star-blue.png");
-}
-.page-star--right-red {
-  top: 35%;
-  right: 6px;
-  background-image: url("../images/promo/star-red.png");
-}
-/* Seasonal design: the graphic is a single accessible, responsive PNG instead
-   of approximating the hand-lettered design with HTML. */
-.new-year-offer {
-  margin-top: clamp(18px, 2.4vw, 30px);
-}
-.new-year-offer picture, .new-year-offer img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
+.new-year-offer { grid-column: 1 / -1; margin: 0; overflow: hidden; }
+.new-year-offer picture, .new-year-offer img { display: block; width: 100%; height: auto; }
 .new-year-offer img { object-fit: contain; }
+.card { padding: clamp(24px, 2.45vw, 32px); }
+.intro { position: relative; display: flex; justify-content: center; flex-direction: column; align-items: flex-start; }
+h1, h2 { margin: 0; font-weight: 700; }
+h1 { font-size: clamp(42px, 4.65vw, 68px); line-height: .98; letter-spacing: -.015em; text-transform: uppercase; }
+h1 span { color: var(--blue-text); }
+.intro-lead { max-width: 475px; margin: 20px 0 0; font-size: clamp(20px, 1.65vw, 24px); line-height: 1.36; color: var(--ink); }
+.card h2 { font-size: clamp(28px, 2.4vw, 34px); line-height: 1.05; }
 
-/* Keep the decorations outside the reading area on compact desktops. */
-@media (max-width: 1240px) {
-  .page-star { display: none; }
+/* Cohesive seasonal edge art — a single blue upper corner, smoothly ending
+   bottom waves, and subtle snowflakes positioned relative to the layout. */
+.page-decoration { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.page-corner, .page-footer-wave, .snowflake {
+  position: absolute; display: block; background-repeat: no-repeat; background-size: 100% 100%;
 }
+.page-corner { top: 0; left: 0; width: clamp(95px, calc((100% - var(--frame))/2 + 38px), 280px); height: clamp(16px, 2.1vw, 39px); background-image: url("../images/promo/corner-blue.png"); }
+.page-footer-wave { left: 0; bottom: 0; width: 100%; height: clamp(38px, 5vw, 74px); background-image: url("../images/promo/footer-waves.png"); }
+.snowflake { width: 37px; aspect-ratio: 1; opacity: .14; background-image: url("../images/promo/snowflake.png"); }
+.snowflake--one { left: max(10px, calc((100% - var(--frame))/2 - 76px)); top: 15%; width: 38px; }
+.snowflake--two { right: max(12px, calc((100% - var(--frame))/2 - 66px)); top: 30%; width: 31px; }
+.snowflake--three { left: max(8px, calc((100% - var(--frame))/2 - 64px)); top: 50%; width: 33px; }
+.snowflake--four { right: max(10px, calc((100% - var(--frame))/2 - 78px)); top: 61%; width: 41px; }
+.snowflake--five { left: max(12px, calc((100% - var(--frame))/2 - 95px)); top: 77%; width: 31px; }
+.snowflake--six { right: max(10px, calc((100% - var(--frame))/2 - 66px)); top: 85%; width: 26px; opacity: .1; }
+@media (max-width: 1240px) and (min-width: 861px) { .snowflake { width: 23px; } }
 
-/* The existing application form and submission behavior are preserved. */
-.card {
-  padding: clamp(24px, 3vw, 36px);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--paper);
-  box-shadow: 0 7px 25px rgba(48,48,52,.065);
-  min-width: 0;
-}
-.card h2 { font-size: clamp(30px, 2.6vw, 36px); line-height: 1.05; }
-form { margin-top: 25px; }
+/* Original application form: only visual spacing is updated. */
+form { margin-top: 17px; }
 fieldset { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
-.field + .field { margin-top: 17px; }
-
-.field label {
-  display: block;
-  margin-bottom: 7px;
-  font-size: 18px;
-  font-weight: 600;
-}
-
+.field + .field { margin-top: 13px; }
+.field label { display: block; margin-bottom: 5px; font-size: 18px; font-weight: 600; }
 .field input {
-  display: block;
-  width: 100%;
-  min-height: 50px;
-  padding: 11px 13px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: #fff;
-  color: var(--ink);
-  font: inherit;
-  font-size: 18px;
-  opacity: 1;
+  display: block; width: 100%; min-height: 46px; padding: 9px 13px;
+  border: 1px solid var(--line); border-radius: 9px; background: #fff;
+  color: var(--ink); font: inherit; font-size: 18px; opacity: 1;
 }
 .field input::placeholder { color: #777980; opacity: 1; }
 .field input:focus { border-color: var(--blue-dark); }
-.hint { margin: 7px 0 0; color: var(--muted); font-size: 16px; line-height: 1.32; }
-
+.hint { margin: 6px 0 0; color: var(--muted); font-size: 16px; line-height: 1.28; }
 .consent {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: start;
-  gap: 10px;
-  margin: 20px 0 21px;
-  color: var(--ink);
-  font-size: 15px;
-  line-height: 1.35;
+  display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 10px;
+  margin: 16px 0 17px; color: var(--ink); font-size: 15px; line-height: 1.3;
 }
 .consent input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--red); }
 .consent a { color: var(--blue-dark); text-underline-offset: 2px; }
-
 button {
-  width: 100%;
-  min-height: 54px;
-  border: 0;
-  border-radius: 9px;
-  background: var(--red);
-  color: #fff;
-  font: inherit;
-  font-size: 23px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color .16s ease;
+  width: 100%; min-height: 51px; border: 0; border-radius: 9px; background: var(--red);
+  color: #fff; font: inherit; font-size: 23px; font-weight: 700; cursor: pointer; transition: background-color .16s ease;
 }
 button:not(:disabled):hover { background: var(--red-hover); }
 button:disabled, input:disabled { cursor: not-allowed; }
@@ -272,69 +127,64 @@ button:disabled { background: #984b47; }
 .form-status[data-state="error"] { color: var(--red); }
 .form-status[data-state="success"] { color: var(--ink); font-weight: 600; }
 
-.site-footer {
-  gap: 12px 24px;
-  padding-block: 15px 76px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 14px;
-}
+.site-footer { gap: 12px 24px; padding-block: 13px 78px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
 .footer-company, .footer-documents { display: flex; flex-wrap: wrap; gap: 3px 14px; }
 .footer-company strong { font-weight: 600; color: var(--ink); }
 .footer-documents a { color: var(--blue-dark); text-underline-offset: 3px; }
 
 :focus-visible { outline: 2px solid var(--blue-dark); outline-offset: 4px; }
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+@media (max-width: 1000px) and (min-width: 861px) {
+  .frame { width: calc(100% - 48px); }
+  .card { padding: 22px; }
+  .site-header { min-height: 96px; }
+  .page-corner { height: 15px; }
+  .snowflake { display: none; }
+}
 @media (max-width: 860px) {
-  .frame { width: min(540px, calc(100% - 36px)); }
-  .site-header { min-height: 88px; }
+  :root { --panel-gap: 14px; --panel-radius: 13px; }
+  .frame { width: min(560px, calc(100% - 32px)); }
+  .site-header { min-height: 88px; padding-block: 12px 6px; }
   .site-link { font-size: 16px; }
-  .diagnostic {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 25px;
-    align-content: start;
-    padding-block: 22px 35px;
-  }
-  h1 { font-size: clamp(47px, 10.1vw, 65px); }
+  .diagnostic { grid-template-columns: minmax(0, 1fr); padding-block: 9px 21px; }
+  .card { padding: 22px; }
+  .intro { min-height: 0; }
+  h1 { font-size: clamp(39px, 8.8vw, 59px); line-height: .99; }
   .intro-lead { margin-top: 13px; font-size: 20px; line-height: 1.35; }
-  .page-wave--top { width: min(41vw, 260px); height: 32px; }
-  .page-wave--bottom-left { width: min(60vw, 380px); height: 43px; }
-  .page-wave--bottom-right { width: min(68vw, 420px); height: 37px; }
-  .new-year-offer { margin-top: 18px; }
-  .card { padding: 22px; border-radius: 16px; }
   .card h2 { font-size: 30px; }
-  form { margin-top: 20px; }
+  .page-corner { width: min(30vw, 190px); height: 24px; }
+  .page-footer-wave { height: 43px; }
   .site-footer { flex-direction: column; align-items: flex-start; padding-block-end: 57px; }
+  .snowflake--one, .snowflake--three, .snowflake--five { left: max(3px, calc((100% - 560px)/2 - 45px)); }
+  .snowflake--two, .snowflake--four, .snowflake--six { right: max(3px, calc((100% - 560px)/2 - 45px)); }
 }
-
 @media (max-width: 600px) {
-  .site-header { min-height: 78px; padding-block: 9px 3px; gap: 8px; }
-  .page-wave--top { height: 25px; }
+  .site-header { min-height: 78px; gap: 8px; padding-block: 10px 4px; }
   .site-link { font-size: 15px; }
-  .diagnostic { padding-block-start: 16px; gap: 21px; }
-  h1 { font-size: clamp(40px, 11vw, 57px); letter-spacing: -.018em; }
-  .intro-lead { font-size: 18px; margin-top: 12px; }
-  .new-year-offer { margin-top: 20px; }
+  .diagnostic { padding-block-start: 9px; }
   .card { padding: 19px 18px; }
-  .card h2 { font-size: 28px; }
-  form { margin-top: 17px; }
-  .field + .field { margin-top: 13px; }
+  h1 { font-size: clamp(34px, 10.1vw, 47px); letter-spacing: -.015em; }
+  .intro-lead { font-size: 19px; margin-top: 12px; }
+  .card h2 { font-size: 29px; }
+  form { margin-top: 16px; }
   .field label { font-size: 17px; margin-bottom: 5px; }
-  .field input { min-height: 46px; font-size: 17px; padding-block: 9px; }
+  .field input { min-height: 46px; font-size: 17px; }
   .hint { font-size: 15px; }
-  .consent { font-size: 14px; margin: 15px 0 17px; }
+  .consent { font-size: 14px; margin: 15px 0 16px; }
   button { min-height: 49px; font-size: 21px; }
+  .page-corner { width: 31vw; height: 18px; }
+  .page-footer-wave { height: 35px; }
+  .site-footer { padding-block-end: 48px; }
+  .snowflake { display: none; }
+  .intro::after {
+    content: ""; pointer-events: none; position: absolute; top: 18px; right: 12px;
+    width: 28px; height: 28px; opacity: .11; background: url("../images/promo/snowflake.png") center / contain no-repeat;
+  }
 }
 @media (max-width: 360px) {
-  .frame { width: calc(100% - 28px); }
+  .frame { width: calc(100% - 24px); }
   .card { padding-inline: 15px; }
+  .site-link { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { button { transition: none; } }

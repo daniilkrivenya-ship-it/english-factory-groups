@@ -12,18 +12,20 @@
   <meta property="og:description" content="Онлайн-встреча с преподавателем English Factory. Обсудим вашу цель и подскажем, с чего начать.">
   <meta property="og:image" content="https://group.englishfactory.ru/assets/images/logo.png?v=20261219-brand">
   <link rel="icon" href="/assets/brand/favicon.png?v=20261219-brand" type="image/png">
-  <link rel="stylesheet" href="assets/css/diagnostic.css?v=20261219-redesign-4">
+  <link rel="stylesheet" href="assets/css/diagnostic.css?v=20261219-redesign-5">
   <script defer src="assets/js/diagnostic-form.js?v=20261209-2"></script>
 <link rel="stylesheet" href="/assets/brand/brand.css?v=20261219-brand">
 </head>
 <body>
   <div class="page-decoration" aria-hidden="true">
-    <span class="page-wave page-wave--top"></span>
-    <span class="page-wave page-wave--bottom-left"></span>
-    <span class="page-wave page-wave--bottom-right"></span>
-    <span class="page-star page-star--left"></span>
-    <span class="page-star page-star--right-blue"></span>
-    <span class="page-star page-star--right-red"></span>
+    <span class="page-corner" aria-hidden="true"></span>
+    <span class="page-footer-wave" aria-hidden="true"></span>
+    <span class="snowflake snowflake--one"></span>
+    <span class="snowflake snowflake--two"></span>
+    <span class="snowflake snowflake--three"></span>
+    <span class="snowflake snowflake--four"></span>
+    <span class="snowflake snowflake--five"></span>
+    <span class="snowflake snowflake--six"></span>
   </div>
   <header class="site-header frame">
     <a class="brand ef-brand" href="https://school.englishfactory.ru/" aria-label="English Factory — онлайн-школа английского"><img class="ef-brand__logo" src="/assets/images/logo.png?v=20261219-brand" width="74" height="74" alt="English Factory"><span class="ef-brand__name"><span>ОНЛАЙН-ШКОЛА</span><span>АНГЛИЙСКОГО</span></span></a>
@@ -31,19 +33,18 @@
   </header>
 
   <main class="frame diagnostic">
-    <section class="intro" aria-labelledby="diagnostic-title">
+    <aside class="new-year-offer" id="new-year-offer" aria-label="Новогоднее предложение">
+      <picture>
+        <source media="(max-width: 860px)" srcset="assets/images/promo/offer-grid-mobile.png" width="1000" height="600">
+        <img src="assets/images/promo/offer-grid-wide.png" width="1800" height="535" alt="Новогоднее предложение: скидка 10% на абонементы на индивидуальные занятия — 8 630 ₽ вместо 9 590 ₽ за 4 недели. До 31 декабря включительно.">
+      </picture>
+    </aside>
+    <section class="card intro" aria-labelledby="diagnostic-title">
       <h1 id="diagnostic-title">Бесплатная<br>диагностика<br><span>английского</span></h1>
       <p class="intro-lead">На онлайн-встрече поговорим о вашей цели, немного пообщаемся на английском и подскажем, с чего начать.</p>
-
-      <aside class="new-year-offer" id="new-year-offer" aria-label="Новогоднее предложение">
-        <picture>
-          <source media="(max-width: 860px)" srcset="assets/images/promo/new-year-offer-mobile.png" width="1000" height="610">
-          <img src="assets/images/promo/new-year-offer-desktop.png" width="1200" height="520" alt="Новогоднее предложение: скидка 10% на абонементы на индивидуальные занятия — 8 630 ₽ вместо 9 590 ₽ за 4 недели. До 31 декабря включительно.">
-        </picture>
-      </aside>
     </section>
 
-    <section class="card" aria-labelledby="booking-title">
+    <section class="card booking" aria-labelledby="booking-title">
       <h2 id="booking-title">Запись на диагностику</h2>
       <form id="diagnostic-form" action="https://englishfactory.ru/api/lead.php" method="post">
         <fieldset disabled>
