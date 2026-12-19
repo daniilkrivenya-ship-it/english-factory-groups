@@ -142,20 +142,24 @@ h1 span { color: var(--blue-text); }
   width: min(45vw, 600px);
   height: clamp(32px, 4vw, 55px);
   background-image: url("../images/promo/wave-top.png");
+  clip-path: polygon(0 100%, 9% 64%, 16% 36%, 24% 0, 100% 0, 100% 100%);
 }
 .page-wave--bottom-left {
   left: 0;
   bottom: 0;
-  width: min(44vw, 660px);
+  width: min(47vw, 690px);
   height: clamp(36px, 4.7vw, 70px);
   background-image: url("../images/promo/wave-bottom-left.png");
+  background-color: var(--blue);
+  z-index: 1;
+  clip-path: polygon(0 36%, 4% 26%, 8% 17%, 12% 11%, 16% 7%, 20% 5%, 24% 6%, 28% 9%, 32% 13%, 36% 19%, 40% 25%, 44% 32%, 48% 40%, 52% 48%, 56% 56%, 60% 64%, 64% 71%, 68% 78%, 72% 84%, 76% 89%, 80% 93%, 84% 96%, 88% 98%, 92% 99%, 100% 100%, 0 100%);
 }
 .page-wave--bottom-right {
   right: 0;
   bottom: 0;
-  width: min(30vw, 450px);
+  width: min(69vw, 1100px);
   height: clamp(32px, 4.5vw, 64px);
-  background-image: url("../images/promo/wave-bottom-right.png");
+  background-image: url("../images/promo/wave-bottom-sweep.png");
 }
 .page-star {
   background-size: contain;
@@ -302,8 +306,8 @@ button:disabled { background: #984b47; }
   h1 { font-size: clamp(47px, 10.1vw, 65px); }
   .intro-lead { margin-top: 13px; font-size: 20px; line-height: 1.35; }
   .page-wave--top { width: min(41vw, 260px); height: 32px; }
-  .page-wave--bottom-left { width: min(48vw, 325px); height: 43px; }
-  .page-wave--bottom-right { width: min(30vw, 235px); height: 37px; }
+  .page-wave--bottom-left { width: min(60vw, 380px); height: 43px; }
+  .page-wave--bottom-right { width: min(68vw, 420px); height: 37px; }
   .new-year-offer { margin-top: 18px; }
   .card { padding: 22px; border-radius: 16px; }
   .card h2 { font-size: 30px; }
