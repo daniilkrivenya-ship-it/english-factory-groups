@@ -172,7 +172,7 @@ button:disabled { background: #984b47; }
 .ribbon {
   color: var(--red);
   width: min(27vw, 460px, calc(var(--side) * 1.65 + 18px));
-  height: min(9vw, 152px, calc(var(--side) * .59));
+  height: clamp(18px, calc((100vw - var(--frame)) * .27), 135px);
 }
 .swell {
   color: var(--blue);
