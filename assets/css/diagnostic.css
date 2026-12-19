@@ -132,7 +132,7 @@ h1 span { color: var(--blue-text); }
   position: absolute;
   display: block;
   width: min(38vw, 540px);
-  height: clamp(52px, 6vw, 90px);
+  height: clamp(38px, 4vw, 58px);
 }
 .page-wave::before,
 .page-wave::after {
@@ -361,7 +361,7 @@ button:disabled { background: #984b47; }
   }
   h1 { font-size: clamp(47px, 10.1vw, 65px); }
   .intro-lead { margin-top: 13px; font-size: 20px; line-height: 1.35; }
-  .page-wave--top { width: min(37vw, 230px); height: 46px; }
+  .page-wave--top { width: min(37vw, 230px); height: 40px; }
   .page-wave--bottom { width: min(47vw, 260px); height: 37px; }
   .new-year-offer { margin-top: 18px; }
   .card { padding: 22px; border-radius: 16px; }
@@ -372,6 +372,7 @@ button:disabled { background: #984b47; }
 
 @media (max-width: 600px) {
   .site-header { min-height: 78px; padding-block: 9px 3px; gap: 8px; }
+  .page-wave--top { height: 30px; }
   .site-link { font-size: 15px; }
   .diagnostic { padding-block-start: 16px; gap: 21px; }
   h1 { font-size: clamp(40px, 11vw, 57px); letter-spacing: -.018em; }
