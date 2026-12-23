@@ -13,7 +13,30 @@
   <meta property="og:image" content="https://group.englishfactory.ru/assets/images/logo.png?v=20261219-brand">
   <link rel="icon" href="/assets/brand/favicon.png?v=20261219-brand" type="image/png">
   <link rel="stylesheet" href="assets/css/diagnostic.css?v=20261219-redesign-8">
-  <script defer src="assets/js/diagnostic-form.js?v=20261209-2"></script>
+  <style>
+    .analytics-notice {
+      position: fixed;
+      z-index: 20;
+      inset: auto 1rem 1rem;
+      width: min(36rem, calc(100% - 2rem));
+      box-sizing: border-box;
+      margin-inline: auto;
+      padding: .9rem 1rem;
+      border: 1px solid #d5dce7;
+      border-radius: .75rem;
+      background: #fff;
+      color: #242831;
+      box-shadow: 0 4px 24px #17223922;
+    }
+    .analytics-notice p { margin: 0 0 .65rem; }
+    .analytics-notice-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .analytics-notice button { width: auto; margin: 0; padding: .45rem .8rem; }
+    .analytics-notice button[data-analytics-choice="declined"] {
+      background: #eef2f8;
+      color: #242831;
+    }
+  </style>
+  <script defer src="assets/js/diagnostic-form.js?v=20261223-vk-pixel"></script>
 <link rel="stylesheet" href="/assets/brand/brand.css?v=20261219-brand">
 </head>
 <body>
@@ -94,5 +117,14 @@
       <a href="https://school.englishfactory.ru/policy/">Политика конфиденциальности</a>
     </nav>
   </footer>
+  <aside class="analytics-notice" id="analytics-notice" aria-label="Настройки веб-аналитики" hidden>
+    <p>Используем аналитические cookies, чтобы оценивать рекламу.
+      <a href="https://school.englishfactory.ru/cookies/">Политика cookies</a>
+    </p>
+    <div class="analytics-notice-actions">
+      <button type="button" data-analytics-choice="accepted">Принять</button>
+      <button type="button" data-analytics-choice="declined">Отклонить</button>
+    </div>
+  </aside>
 </body>
 </html>
