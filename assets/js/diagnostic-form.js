@@ -14,6 +14,58 @@
   let sending = false;
   let lastAttempt;
 
+  const analyticsNotice = document.getElementById('analytics-notice');
+  const analyticsConsentKey = 'ef_cookie_consent_v2';
+  const vkPixelId = '3789701';
+  let vkPixelStarted = false;
+
+  function startVkPixel() {
+    if (vkPixelStarted) return;
+    const queue = window._tmr || (window._tmr = []);
+    queue.push({ id: vkPixelId, type: 'pageView', start: Date.now() });
+    const script = document.createElement('script');
+    script.id = 'tmr-code';
+    script.async = true;
+    script.src = 'https://top-fwz1.mail.ru/js/code.js';
+    document.head.appendChild(script);
+    vkPixelStarted = true;
+  }
+
+  if (analyticsNotice) {
+    let choice;
+    try {
+      choice = localStorage.getItem(analyticsConsentKey);
+    } catch {
+      // The visitor can still choose for the current page.
+    }
+    if (choice === 'accepted') {
+      startVkPixel();
+    } else if (choice !== 'declined') {
+      analyticsNotice.hidden = false;
+      analyticsNotice.querySelectorAll('[data-analytics-choice]').forEach(button => {
+        button.addEventListener('click', () => {
+          const value = button.dataset.analyticsChoice;
+          try {
+            localStorage.setItem(analyticsConsentKey, value);
+          } catch {
+            // Continue without a stored preference.
+          }
+          analyticsNotice.hidden = true;
+          if (value === 'accepted') startVkPixel();
+        });
+      });
+    }
+  }
+
+  function trackDiagnosticApplication() {
+    if (!vkPixelStarted) return;
+    try {
+      window._tmr.push({ id: vkPixelId, type: 'reachGoal', goal: 'diagnostic_application' });
+    } catch (error) {
+      console.warn('Не удалось передать событие заявки в VK Рекламу.', error);
+    }
+  }
+
   function contactDetails(value) {
     if (/^(?:@|(?:https?:\/\/)?(?:t\.me|telegram\.me)\/)[a-z0-9_]{4,}\/?$/i.test(value)
         || /^[a-z][a-z0-9_]{3,31}$/i.test(value)) {
@@ -159,6 +211,7 @@
       lastAttempt = undefined;
       form.reset();
       renderStatus('success', 'Заявка получена. Напишем вам, чтобы договориться о времени.');
+      trackDiagnosticApplication();
       Promise.resolve().then(() => saveBackup({ ...values, ...utm })).catch(error => {
         console.warn('Резервная отправка заявки не удалась.', error);
       });
