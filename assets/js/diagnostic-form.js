@@ -60,7 +60,7 @@
   function trackDiagnosticApplication() {
     if (!vkPixelStarted) return;
     try {
-      window._tmr.push({ id: vkPixelId, type: 'reachGoal', goal: 'diagnostic_application' });
+      window._tmr.push({ id: vkPixelId, type: 'reachGoal', goal: 'diagnosticapplication' });
     } catch (error) {
       console.warn('Не удалось передать событие заявки в VK Рекламу.', error);
     }
